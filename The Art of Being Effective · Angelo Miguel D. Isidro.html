@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Art of Being Effective · Angelo Miguel D. Isidro</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#26262a;--tx:#ececec;--mute:#9a9aa1;--red:#c0283d;--red2:#e0475c;--ok:#6fbf8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:60}.skip:focus{left:8px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-family:Fraunces,serif;letter-spacing:.04em;text-decoration:none}nav .logo i{color:var(--red);font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}nav ul a:hover,nav ul a.on{color:var(--tx)}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+section{padding:104px 6vw;max-width:1100px;margin:0 auto}
+.eyebrow{color:var(--red2);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;display:block}
+h2{font-size:clamp(32px,5vw,54px);margin-bottom:26px}
+h3{font-size:21px}
+.lead{color:var(--mute);max-width:680px;font-size:18.5px;margin:0}.lead+.lead{margin-top:16px}.lead b{color:var(--tx);font-weight:500}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:140px}
+#hero h1{font-size:clamp(44px,9vw,108px);letter-spacing:-.02em}#hero h1 em{color:var(--red);font-style:italic}
+.tag{margin-top:30px;color:var(--mute);font-size:14px;letter-spacing:.06em}
+.btn{display:inline-block;margin-top:36px;padding:13px 26px;border:1px solid var(--red);color:var(--tx);text-decoration:none;border-radius:999px;transition:.25s;width:fit-content}.btn:hover{background:var(--red)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.card h3{margin-bottom:8px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card small{display:block;color:var(--red2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.card ul,.tl{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.sub{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:52px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14.5px;color:var(--mute)}
+.alt{background:#101012}.alt>div{max-width:1100px;margin:0 auto}.alt section{padding-left:6vw;padding-right:6vw}
+.num{font-family:Fraunces,serif;color:var(--red);font-size:30px;display:block;line-height:1;margin-bottom:10px}
+/* matrix */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:30px;border-radius:16px;overflow:hidden}
+.quad button{background:var(--panel);border:0;color:var(--tx);text-align:left;padding:20px;font:inherit;cursor:pointer;transition:background .25s;border-left:3px solid transparent}
+.quad button:hover{background:#1a1315}.quad button[aria-pressed=true]{background:#221518;border-left-color:var(--red)}
+.quad small{display:block;color:var(--mute);font-size:13px}.quad strong{font-family:Fraunces,serif;font-weight:400;font-size:19px;display:block}
+#qpanel{margin-top:16px;padding:26px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);border-radius:0 16px 16px 0}
+#qpanel h3{font-size:26px;margin:6px 0 4px}.act{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.16em;padding:4px 12px;border-radius:999px}
+#qpanel .cls{color:var(--red2);font-size:14px;margin:0 0 12px}#qpanel p{margin:10px 0 0;color:var(--mute);font-size:16px}#qpanel ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:15.5px}
+/* budget */
+.budget{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;margin-top:34px}
+.row{display:grid;grid-template-columns:14px 1fr 124px 54px;align-items:center;gap:10px;margin-bottom:12px}
+.row .sw{width:12px;height:12px;border-radius:50%;background:var(--c,var(--mute))}.row label{font-size:15px}
+.row input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:10px 12px;border-radius:8px;font:inherit;min-height:44px}
+.row.inc{grid-template-columns:1fr 124px}.row.inc label{font-weight:500}
+.row .pct{font-size:13px;color:var(--mute);text-align:right}
+.bar{height:16px;background:repeating-linear-gradient(45deg,#18181b,#18181b 6px,#1f1f23 6px,#1f1f23 12px);border-radius:99px;overflow:hidden;display:flex;border:1px solid var(--line)}
+.bar span{display:block;height:100%;background:var(--c);transition:width .5s}.bar.over{border-color:var(--red2)}
+#status{margin:16px 0;padding:14px 18px;border-radius:12px;border:1px solid var(--line);font-size:15.5px;font-weight:500}
+#status.ok{border-color:var(--ok);color:var(--ok)}#status.full{border-color:#d9b24a;color:#d9b24a}#status.over{border-color:var(--red2);color:#ff8c9a;background:rgba(192,40,61,.1)}#status.idle{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat small{color:var(--mute);font-size:12px;display:block}.stat b{font-family:Fraunces,serif;font-weight:400;font-size:20px;overflow-wrap:anywhere}
+#bwarn{color:#ff8c9a;font-size:14px;min-height:20px;margin:6px 0 0}
+.btn2{background:none;border:1px solid var(--line);color:var(--tx);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn2:hover{border-color:var(--red)}
+.note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+/* dims */
+.dims{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.dims button{background:none;border:1px solid var(--line);color:var(--mute);padding:10px 20px;border-radius:999px;font:inherit;cursor:pointer;transition:.2s;min-height:44px}
+.dims button[aria-pressed=true]{border-color:var(--red);color:var(--tx);background:rgba(192,40,61,.12)}
+#dout{margin:16px 0 0;max-width:680px;color:var(--mute)}
+blockquote{margin:0;font-family:Fraunces,serif;font-style:italic;font-size:clamp(25px,4vw,40px);line-height:1.3}blockquote em{color:var(--red2)}
+.sig{font-family:Fraunces,serif;font-size:22px;margin:24px 0 0}
+.refs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.refs li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.refs li span{color:var(--red2);font-size:12px;letter-spacing:.14em;margin-right:12px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:50px 6vw 120px;border-top:1px solid var(--line)}
+/* edit system */
+#editfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--red);border:0;color:#fff;padding:12px 20px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5);min-height:44px}
+#editbar{position:fixed;left:0;right:0;bottom:0;z-index:41;display:none;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 4vw calc(12px + env(safe-area-inset-bottom,0px));background:#17171a;border-top:1px solid var(--red)}
+#editbar p{margin:0;font-size:13.5px;color:var(--mute);flex:1 1 220px}
+body.edit #editbar{display:flex}body.edit #editfab{display:none}body.edit footer{padding-bottom:170px}
+.btn2.pri{background:var(--red);border-color:var(--red);color:#fff}
+body.edit [contenteditable=true]{outline:1px dashed var(--red2);outline-offset:3px;cursor:text;border-radius:4px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#222226;border:1px solid var(--line);color:var(--tx);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){#menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 6vw;gap:14px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+@media(max-width:760px){.budget{grid-template-columns:1fr}section{padding:78px 6vw}.quad button{padding:16px 14px}.quad strong{font-size:16px}.row{grid-template-columns:12px 1fr 108px 46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><a class="logo" href="#hero">A<i>·</i>I</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<ul id="links"><li><a href="#about">About</a></li><li><a href="#study">Study</a></li><li><a href="#time">Time</a></li><li><a href="#money">Finances</a></li><li><a href="#stress">Stress</a></li><li><a href="#growth">Growth</a></li><li><a href="#refs">References</a></li></ul></nav>
+<main id="main">
+<section id="hero">
+<span class="eyebrow">GED 0006 · Personal and Professional Effectiveness</span>
+<h1>The Art of Being <em>Effective</em></h1>
+<p class="lead" style="margin-top:28px">I’m a Computer Science student learning that writing good code is the easy part. Running my own life well is the real project.</p>
+<p class="tag">ANGELO MIGUEL D. ISIDRO · BS COMPUTER SCIENCE · TN05 · FEU INSTITUTE OF TECHNOLOGY</p>
+<a class="btn" href="#about">Start reading ↓</a>
+</section>
+
+<section id="about" class="rv">
+<span class="eyebrow">01 · About me</span>
+<h2>Why I’m really here.</h2>
+<p class="lead">I’m Angelo, a Computer Science student at FEU Tech. College is where I’m learning to manage my time, money and energy more independently, and where I decide what kind of professional I want to become.</p>
+<p class="lead">This portfolio shows how I apply GED 0006 to <b>study habits, time, money and stress</b>. It doesn’t have to be perfect. It has to be authentic.</p>
+<p class="sub">Module 4 · Why am I really in college?</p>
+<ul class="chips"><li>Career preparation</li><li>Personal growth</li><li>Pursuit of knowledge</li><li>Networking and connections</li><li>Personal fulfillment</li><li>Good learning behaviors</li></ul>
+<div class="grid">
+<div class="card"><h3>Career, first</h3><p>I’m here to become a capable software professional. That means skills I can build with, not only grades.</p></div>
+<div class="card"><h3>More than a diploma</h3><p>College is also practice in discipline, curiosity and independence. I want to grow as a person, not only as a programmer.</p></div>
+<div class="card"><h3>Connections matter</h3><p>The classmates and professors I meet now are part of my future network. I want to be someone worth working with.</p></div>
+</div>
+</section>
+
+<div class="alt"><div><section id="study" class="rv">
+<span class="eyebrow">02 · Study habits</span>
+<h2>How I learn.</h2>
+<p class="lead">Module 5 treats studying as a culture of habits, not a mood. These are the approaches I’m building, and the ones I hold myself to.</p>
+<div class="grid">
+<div class="card"><small>Module 4</small><h3>Purposeful learning</h3><p>Before a lesson I ask what it will help me do. Linking a topic to my goal of being a developer makes dull topics easier to start.</p></div>
+<div class="card"><small>Focused sessions</small><h3>Short blocks, real breaks</h3><p>I aim for distraction-free blocks with my phone out of reach, followed by a proper break. Focus is a skill I’m training.</p></div>
+<div class="card"><small>Computer Science</small><h3>Practice over passive reading</h3><p>Reading about loops or data structures isn’t learning them. I try to write the code, break it, debug it and rewrite it.</p></div>
+<div class="card"><small>Academic challenges</small><h3>Hard subjects</h3><p>I first name what exactly confuses me. Then I split the topic into smaller parts, attempt problems alone, and ask classmates or my professor about the specific gap.</p></div>
+<div class="card"><small>Research and integrity</small><h3>Think critically, cite honestly</h3><p>I question sources instead of accepting the first result, credit what I use and write my own solutions. Academic integrity protects my learning and my name.</p></div>
+<div class="card"><small>Collaboration</small><h3>Learning with others</h3><p>Group study works when everyone contributes. I try to listen first and aim for solutions that help the whole group (Habits 4 to 6: Win-Win, Seek First to Understand, Synergize).</p></div>
+<div class="card"><small>Growth mindset</small><h3>“Not yet”</h3><p>A low score tells me what to fix, not who I am. I want to treat mistakes as feedback and keep improving.</p></div>
+<div class="card"><small>Habit 1</small><h3>Be proactive</h3><p>I don’t want to wait until I’m lost. The goal is to review early and ask for help early, while there is still time to fix things.</p></div>
+</div>
+</section></div></div>
+
+<section id="time" class="rv">
+<span class="eyebrow">03 · Time management</span>
+<h2>What goes first.</h2>
+<p class="lead">Module 6 gives me the mindset and Module 9 gives me a tool. Related, but different.</p>
+<p class="sub">Module 6 · The habits behind my planning</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Be Proactive</h3><p>I choose my response instead of blaming my schedule. I take the first step on a task before I feel ready.</p></div>
+<div class="card"><span class="num">2</span><h3>Begin with the End in Mind</h3><p>I aim to start each term by deciding what I want to have achieved by the end, then plan backward from the deadlines.</p></div>
+<div class="card"><span class="num">3</span><h3>Put First Things First</h3><p>I try to do the most important task before the easy or fun ones, and to say no to what doesn’t serve my goals.</p></div>
+</div>
+<p class="sub">Module 9 · The Urgent-Important Matrix</p>
+<p class="lead" style="margin-top:14px">The matrix sorts tasks by urgency and importance. The goal is to <b>manage Quadrant 1</b> and give <b>significant attention to Quadrant 2</b>. Tap a quadrant.</p>
+<div class="quad" role="group" aria-label="Urgent-Important Matrix quadrants">
+<button data-i="0" aria-pressed="false"><small>Quadrant 1 · Manage</small><strong>Urgent + Important</strong></button>
+<button data-i="1" aria-pressed="true"><small>Quadrant 2 · Focus</small><strong>Important, Not Urgent</strong></button>
+<button data-i="2" aria-pressed="false"><small>Quadrant 3 · Avoid</small><strong>Urgent, Not Important</strong></button>
+<button data-i="3" aria-pressed="false"><small>Quadrant 4 · Limit</small><strong>Not Urgent, Not Important</strong></button>
+</div>
+<div id="qpanel" aria-live="polite"></div>
+<div class="grid">
+<div class="card"><h3>Beating procrastination</h3><p>Procrastination lives in Quadrant 4. My fix is to make the first step tiny, silence notifications and start for just ten minutes.</p></div>
+<div class="card"><h3>Organizing deadlines</h3><p>I want every deadline written in one place, ranked by importance, so I see Quadrant 1 coming before it becomes a crisis.</p></div>
+</div>
+</section>
+
+<div class="alt"><div><section id="money" class="rv">
+<span class="eyebrow">04 · Financial management</span>
+<h2>Where it goes.</h2>
+<p class="lead">Module 8 is about planning money before it disappears. This planner starts empty, so you can enter your own monthly figures.</p>
+<div class="grid">
+<div class="card"><h3>A personal budget</h3><p>Knowing where my allowance goes (transport, food, school, personal needs) is the first step to controlling it.</p></div>
+<div class="card"><h3>Rainy-day fund</h3><p>Unforeseen expenses happen: a broken device, a project requirement, an emergency. I want savings ready so they don’t become a crisis.</p></div>
+<div class="card"><h3>Opportunity fund</h3><p>Savings also open doors, like a course, a certification or a competition. That money should be set aside on purpose.</p></div>
+<div class="card"><h3>Avoid debt, reduce stress</h3><p>Borrowing for wants is a habit I’m aiming to avoid. Financial security lowers money stress, so I can focus on school.</p></div>
+</div>
+<div class="budget" id="planner">
+<form id="bform" onsubmit="return false" aria-label="Monthly budget planner">
+<div class="row inc"><label for="inc">Monthly allowance (₱)</label><input id="inc" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+<div class="row" style="--c:#c0283d"><i class="sw"></i><label for="b1">Transportation</label><input id="b1" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><span class="pct" id="p1">–</span></div>
+<div class="row" style="--c:#7d1d2b"><i class="sw"></i><label for="b2">Food</label><input id="b2" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><span class="pct" id="p2">–</span></div>
+<div class="row" style="--c:#6b6b74"><i class="sw"></i><label for="b3">School expenses</label><input id="b3" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><span class="pct" id="p3">–</span></div>
+<div class="row" style="--c:#a4a4ac"><i class="sw"></i><label for="b4">Personal necessities</label><input id="b4" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><span class="pct" id="p4">–</span></div>
+<div class="row" style="--c:#e0475c"><i class="sw"></i><label for="b5">Emergency savings</label><input id="b5" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><span class="pct" id="p5">–</span></div>
+<p id="bwarn" role="alert"></p>
+<button type="button" class="btn2" id="breset">Reset planner</button>
+<p class="note">Percentages are shares of your monthly allowance. Nothing here is saved or sent anywhere.</p>
+</form>
+<div>
+<div class="bar" id="bar" role="img" aria-label="Budget breakdown bar"></div>
+<div id="status" role="status" class="idle">Enter your monthly allowance to begin.</div>
+<div class="stats">
+<div class="stat"><small>Total allowance</small><b id="sA">₱0</b></div>
+<div class="stat"><small>Planned expenses</small><b id="sE">₱0</b></div>
+<div class="stat"><small>Total savings</small><b id="sS">₱0</b></div>
+<div class="stat"><small>Remaining balance</small><b id="sR">₱0</b></div>
+<div class="stat"><small>Percent saved</small><b id="sP">–</b></div>
+</div>
+<p class="note">Planned expenses = transportation + food + school + personal. Remaining = allowance minus expenses and savings. Bar order follows the list on the left.</p>
+</div></div>
+<p class="lead" style="margin-top:34px">Discipline means knowing the difference between a need and a want, and checking my plan before I spend, not after.</p>
+</section></div></div>
+
+<section id="stress" class="rv">
+<span class="eyebrow">05 · Stress management</span>
+<h2>Staying sharp.</h2>
+<p class="lead">Module 10 is about handling the pressure of school, personal life and future work. It sets three objectives, and I use them as my checklist.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Balance personal life, career and school</h3><ul><li>Time management</li><li>Healthy lifestyle</li><li>Establishing boundaries</li><li>Organizing and prioritizing</li><li>Seeking support</li></ul></div>
+<div class="card"><span class="num">2</span><h3>Identify the effects of stress</h3><ul><li><b>Physical health:</b> I watch for poor sleep or constant tiredness.</li><li><b>Emotional well-being:</b> irritability or feeling overwhelmed.</li><li><b>Relationships:</b> becoming short with people I care about.</li><li><b>Academic performance:</b> losing focus or avoiding work.</li></ul></div>
+<div class="card"><span class="num">3</span><h3>Develop strategies to reduce stress</h3><ul><li>Exercise regularly</li><li>Deep breathing and meditation</li><li>Limit caffeine and alcohol</li><li>Engage in hobbies</li><li>Maintain perspective</li><li>Take breaks</li><li>Seek professional help when stress becomes unmanageable</li></ul></div>
+</div>
+<p class="lead" style="margin-top:34px">I’m aiming to catch stress early by noticing these signs in myself, then use the strategies above before it affects my grades or health. I also plan to ask for support instead of carrying it alone.</p>
+<p class="sub">Module 6 · Habit 7, Sharpen the Saw</p>
+<p class="lead" style="margin-top:14px">Habit 7 adds a long-term view: renew myself in four dimensions so I don’t burn out.</p>
+<div class="dims" role="group" aria-label="Dimensions of renewal">
+<button data-d="0" aria-pressed="true">Physical</button><button data-d="1" aria-pressed="false">Mental</button><button data-d="2" aria-pressed="false">Social / Emotional</button><button data-d="3" aria-pressed="false">Spiritual</button>
+</div>
+<p id="dout" aria-live="polite"></p>
+</section>
+
+<div class="alt"><div><section id="growth" class="rv">
+<span class="eyebrow">06 · Growth and reflection</span>
+<h2>What changed.</h2>
+<div class="grid">
+<div class="card"><span class="num">Then</span><p>I saw college as a list of subjects to pass.</p></div>
+<div class="card"><span class="num">Now</span><p>I see it as training in how I learn, plan, spend and handle pressure, which is what a good professional needs.</p></div>
+<div class="card"><span class="num">Next</span><p>I want to build steadier study systems, a savings habit and better balance, one semester at a time.</p></div>
+<div class="card"><small>Module 7 · supplementary</small><h3>Becoming a visionary</h3><p>I want to build my career on purpose, with clear goals and skills I keep updating.</p></div>
+<div class="card"><small>The 8th Habit</small><h3>Find your voice</h3><p>“Find your voice and inspire others to find theirs.” I want to be a developer who grows and helps others grow too.</p></div>
+</div></section></div></div>
+
+<section id="refs" class="rv">
+<span class="eyebrow">07 · References</span>
+<h2>Course materials.</h2>
+<ul class="refs">
+<li><span>M4</span>GED 0006 – Module 4: Focus on Learning: Why Am I Really in College?</li>
+<li><span>M5</span>GED 0006 – Module 5: Study Culture, Habits and Challenges.</li>
+<li><span>M6</span>GED 0006 – Module 6: Seven Habits of Highly Effective People and the 8th Habit.</li>
+<li><span>M8</span>GED 0006 – Module 8: Financial Management.</li>
+<li><span>M9</span>GED 0006 – Module 9: Time Management.</li>
+<li><span>M10</span>GED 0006 – Module 10: Stress Management.</li>
+<li><span>M7</span>GED 0006 – Module 7: Career and Professional Development: Becoming a Visionary (supplementary).</li>
+</ul>
+</section>
+
+<section id="end" class="rv" style="padding-bottom:110px">
+<span class="eyebrow">08 · Closing</span>
+<blockquote>Being effective isn’t about being perfect. It’s about <em>choosing</em>, again and again, to grow.</blockquote>
+<p class="lead" style="margin-top:30px">Discipline isn’t a personality. It’s a set of small choices. I’ll keep making them, learn from the ones I miss and keep improving one semester at a time.</p>
+<p class="sig">Angelo Miguel D. Isidro</p>
+</section>
+</main>
+<footer>GED 0006 · TN05 · FEU Institute of Technology</footer>
+
+<button id="editfab" type="button">✎ Edit text</button>
+<div id="editbar" role="region" aria-label="Editing controls"><p>Editing mode: click any text on the page to change it.</p>
+<button type="button" class="btn2 pri" id="esave">Save changes</button><button type="button" class="btn2" id="ereset">Reset to original</button><button type="button" class="btn2" id="edone">Done</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* reveal + nav */
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+const so=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>so.observe(s));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+const mb=$('#menu'),ln=$('#links');
+const closeMenu=()=>{ln.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.onclick=()=>{mb.setAttribute('aria-expanded',ln.classList.toggle('open'))};
+$$('#links a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+/* Module 9 matrix */
+const Q=[
+{n:'Quadrant 1 · Box of Necessity',c:'Urgent and Important',a:'MANAGE',ex:['Emergencies or personal crises','Close deadlines, like a project due tomorrow','Pressing problems, like a bug that blocks my group','Last-minute demands'],ap:'I can’t ignore these, so I handle them calmly and try to prevent them. Planning earlier means fewer things land here.'},
+{n:'Quadrant 2 · Box of Quality',c:'Important but Not Urgent',a:'FOCUS',ex:['Planning my week and term goals','Preventing problems by starting early','Self-development, like practicing programming','Health, relationships and new opportunities'],ap:'This is where growth happens. I want to protect time for it before deadlines take over, because it keeps Quadrant 1 small.'},
+{n:'Quadrant 3 · Box of Deception',c:'Urgent but Not Important',a:'AVOID',ex:['Interruptions, some calls and emails','Other people’s issues that aren’t mine to solve','Shallow relationships','Unnecessary meetings'],ap:'These feel urgent but don’t serve my goals. I can say no politely, delay replies or batch them.'},
+{n:'Quadrant 4 · Box of Waste',c:'Not Urgent and Not Important',a:'LIMIT',ex:['Excessive social media and television','Analysis paralysis and procrastination','Time-wasters and unnecessary distractions'],ap:'Rest is fine. Mindless drifting isn’t. I plan my breaks, so they don’t eat my study time.'}];
+const qp=$('#qpanel');
+function showQ(i){const q=Q[i];$$('.quad button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+qp.innerHTML='<span class="act">'+q.a+'</span><h3>'+q.n+'</h3><p class="cls">'+q.c+'</p><b style="font-weight:500;font-size:14px">College examples</b><ul>'+q.ex.map(x=>'<li>'+x+'</li>').join('')+'</ul><p><b style="font-weight:500;color:var(--tx)">How I apply it:</b> '+q.ap+'</p>'}
+$$('.quad button').forEach(b=>b.onclick=()=>showQ(+b.dataset.i));showQ(1);
+/* Habit 7 */
+const D=['Physical: sleep, proper meals and movement. I’m working toward treating rest as part of studying, not a reward after it.','Mental: learning beyond class, short screen breaks and switching tasks when I’m stuck.','Social and emotional: talking things out with friends and family, and building supportive relationships instead of carrying stress alone.','Spiritual: reconnecting with my values and my reasons for being here when things get heavy.'];
+const dout=$('#dout');function showD(i){$$('.dims button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==i));dout.textContent=D[i]}
+$$('.dims button').forEach(b=>b.onclick=()=>showD(+b.dataset.d));showD(0);
+/* budget */
+const ids=['b1','b2','b3','b4','b5'],names=['Transportation','Food','School','Personal','Savings'],cols=['#c0283d','#7d1d2b','#6b6b74','#a4a4ac','#e0475c'];
+const fm=c=>'₱'+(c/100).toLocaleString('en-PH',{maximumFractionDigits:2,minimumFractionDigits:c%100?2:0});
+function calc(){let neg=false;
+const g=id=>{const el=$('#'+id),n=parseFloat(el.value);if(el.value!==''&&n<0)neg=true;return Number.isFinite(n)&&n>0?Math.round(n*100):0};
+const inc=g('inc'),v=ids.map(g),exp=v[0]+v[1]+v[2]+v[3],sav=v[4],all=exp+sav,rem=inc-all;
+ids.forEach((id,i)=>$('#p'+(i+1)).textContent=inc?(v[i]/inc*100).toFixed(1)+'%':'–');
+const base=Math.max(inc,all)||1,bar=$('#bar');
+bar.innerHTML=v.map((x,i)=>x?'<span title="'+names[i]+'" style="--c:'+cols[i]+';width:'+(x/base*100)+'%"></span>':'').join('');
+bar.classList.toggle('over',all>inc&&all>0);
+bar.setAttribute('aria-label',all?'Budget bar: '+v.map((x,i)=>names[i]+' '+fm(x)).join(', '):'Budget bar, empty');
+$('#sA').textContent=fm(inc);$('#sE').textContent=fm(exp);$('#sS').textContent=fm(sav);
+$('#sR').textContent=rem<0?'−'+fm(-rem):fm(rem);$('#sP').textContent=inc?(sav/inc*100).toFixed(1)+'%':'–';
+const st=$('#status');let m,c;
+if(!inc&&!all){c='idle';m='Enter your monthly allowance to begin.'}
+else if(!inc){c='over';m='You entered expenses but no allowance. Add your monthly allowance first.'}
+else if(rem<0){c='over';m='Over budget by '+fm(-rem)+'. Reduce a category or raise your allowance.'}
+else if(rem===0){c='full';m='Fully allocated. Every peso has a job, with nothing left over.'}
+else{c='ok';m='Within budget with '+fm(rem)+' unallocated.'}
+st.className=c;st.textContent=m;
+$('#bwarn').textContent=neg?'Negative amounts aren’t allowed, so they were counted as ₱0.':''}
+['inc',...ids].forEach(i=>$('#'+i).addEventListener('input',calc));
+$('#breset').onclick=()=>{['inc',...ids].forEach(i=>$('#'+i).value='');calc();$('#inc').focus()};calc();
+/* editing */
+const KEY='gedPortfolioEdits_v1',SEL='main h2,main .lead,main .card h3,main .card p,main .card li,main blockquote,main .sig,main .refs li,.tag';
+const eds=$$(SEL).filter(e=>!e.closest('#qpanel'));const orig=eds.map(e=>e.innerHTML);let dirty=false,editing=false,tt;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)eds.forEach((e,i)=>{if(s[i]&&s[i].o===orig[i].slice(0,60))e.innerHTML=s[i].h})}catch(x){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(eds.map((e,i)=>({o:orig[i].slice(0,60),h:e.innerHTML}))));dirty=false;toast('Changes saved in this browser.')}catch(x){toast('Couldn’t save. Browser storage is unavailable.')}}
+function setEdit(on){editing=on;document.body.classList.toggle('edit',on);eds.forEach(e=>{if(on){e.contentEditable='true';e.spellcheck=true}else e.removeAttribute('contenteditable')});if(on)toast('Editing on. Click any text.')}
+eds.forEach(e=>{e.addEventListener('input',()=>{dirty=true});
+e.addEventListener('keydown',ev=>{if(ev.key==='Enter')ev.preventDefault()});
+e.addEventListener('paste',ev=>{ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain'))})});
+$('#editfab').onclick=()=>{setEdit(true);eds[0]&&0};
+$('#esave').onclick=save;
+$('#edone').onclick=()=>{if(dirty)save();else toast('Editing finished.');setEdit(false)};
+let rc=false,rt;$('#ereset').onclick=function(){if(!rc){rc=true;this.textContent='Click again to confirm';rt=setTimeout(()=>{rc=false;this.textContent='Reset to original'},3500);return}
+clearTimeout(rt);rc=false;this.textContent='Reset to original';eds.forEach((e,i)=>e.innerHTML=orig[i]);try{localStorage.removeItem(KEY)}catch(x){}dirty=false;toast('Original content restored.')};
+</script>
+</body>
+</html>
